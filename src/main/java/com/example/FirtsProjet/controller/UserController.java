@@ -24,4 +24,23 @@ public class UserController {
     public ResponseEntity<List<UserModel>> getAllUsers(){
         return ResponseEntity.status(HttpStatus.OK).body(this.userService.getUser());
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<UserModel> updateUser(@PathVariable("id") int id, @RequestBody UserModel userModel) {
+        UserModel updatedUser = userService.updateUser(id, userModel);
+        if (updatedUser == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(this.userService.SaveUser(updatedUser));
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<UserModel> deleteUser(@PathVariable int id) {
+        UserModel deletedUser = userService.deleteUser(id);
+
+        if (deletedUser == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(deletedUser);
+    }
+
+
 }

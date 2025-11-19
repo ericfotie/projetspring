@@ -7,4 +7,6 @@ import java.util.List;
 public interface UserService {
     public UserModel SaveUser(UserModel userModel);
     public List<UserModel> getUser();
+    public UserModel updateUser(int id ,UserModel userModel);
+    public UserModel deleteUser(int id );
 }
